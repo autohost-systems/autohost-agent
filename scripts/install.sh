@@ -2,7 +2,7 @@
 # ==============================================================================
 #  Autohost Agent — Installer & Auto-configurator
 #  Uso:
-#    curl -fsSL https://raw.githubusercontent.com/arturo-enriquez-v/autohost-agent/main/scripts/install.sh | bash
+#    curl -fsSL https://raw.githubusercontent.com/autohost-systems/autohost-agent/main/scripts/install.sh | bash
 #
 #  Variables de entorno opcionales para instalación no-interactiva:
 #    AUTOHOST_API_URL   — URL de la API  (ej: https://cloud.autohost.dev)
@@ -14,7 +14,7 @@
 # ==============================================================================
 set -euo pipefail
 
-REPO="arturo-enriquez-v/autohost-agent"
+REPO="autohost-systems/autohost-agent"
 BIN_NAME="autohost-agent"
 SERVICE_NAME="autohost-agent"
 CONFIG_DIR="/etc/autohost"
