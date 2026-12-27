@@ -10,4 +10,5 @@ const (
 	EndpointMetrics       = "/v1/node-metrics/metrics"
 	EndpointNetworkStats  = "/v1/agent/network-stats"
 	EndpointRenewCert     = "/v1/enrollments/renew-cert"
+	EndpointVPNStatus     = "/v1/vpn/status"
 )

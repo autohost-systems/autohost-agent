@@ -97,6 +97,8 @@ func (a *Agent) Run(ctx context.Context) error {
 	// Bring back the node's Cloudflare Tunnel, if one was set up.
 	go cloudflared.Default().Resume()
 
+	go a.vpnReportLoop(ctx)
+
 	if a.certRenewalEnabled() {
 		go a.certRenewalLoop(ctx)
 	}
