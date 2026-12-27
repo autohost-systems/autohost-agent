@@ -5,7 +5,8 @@
 #    curl -fsSL https://raw.githubusercontent.com/autohost-systems/autohost-agent/main/scripts/install.sh | bash
 #
 #  Variables de entorno opcionales para instalación no-interactiva:
-#    AUTOHOST_API_URL   — URL de la API  (ej: https://cloud.autohost.dev)
+#    AUTOHOST_API_URL   — URL de la API  (ej: https://api.autohost.systems)
+#    AUTOHOST_GRPC_ADDRESS — host:puerto gRPC (default: el host de la API, puerto 9090)
 #    AUTOHOST_TOKEN     — Token de enrolamiento del agente
 #    AUTOHOST_NODE_ID   — ID del nodo (default: hostname)
 #    AUTOHOST_TAGS      — Tags separados por coma (ej: "production,web")
@@ -204,7 +205,7 @@ collect_config() {
   echo -e "${CYAN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
   echo ""
 
-  prompt_or_env "AUTOHOST_API_URL"  "URL de la API (ej: https://cloud.autohost.dev)" "https://cloud.autohost.dev"
+  prompt_or_env "AUTOHOST_API_URL"  "URL de la API (ej: https://api.autohost.systems)" "https://api.autohost.systems"
   prompt_or_env "AUTOHOST_TOKEN"    "Token de enrolamiento del nodo"                 "default-token"
   prompt_or_env "AUTOHOST_NODE_ID"  "ID del nodo"                                    "$(hostname)"
 
@@ -217,8 +218,10 @@ collect_config() {
   WS_URL="${WS_URL/http:\/\//ws://}"
   WS_URL="${WS_URL%/}/ws"
 
-  # gRPC: usar la nueva dirección
-  GRPC_ADDRESS="grpc.autohst.dev:443"
+  # gRPC: same host as the API, port 9090 (enrolling replaces it with the address the server reports)
+  local api_host="${base_url#*://}"
+  api_host="${api_host%%/*}"
+  GRPC_ADDRESS="${AUTOHOST_GRPC_ADDRESS:-${api_host%:*}:9090}"
 
   echo ""
   log_info "Resumen de configuración:"
