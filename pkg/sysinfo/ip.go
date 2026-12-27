@@ -3,11 +3,7 @@
 
 package sysinfo
 
-import (
-	"net"
-	"os/exec"
-	"strings"
-)
+import "net"
 
 // GetLocalIP returns the node's local LAN/bridged IP address.
 func GetLocalIP() string {
@@ -22,22 +18,4 @@ func GetLocalIP() string {
 		return "unknown"
 	}
 	return localAddr.IP.String()
-}
-
-// GetVPNIP returns the node's private Headscale/Tailscale IP address if connected.
-func GetVPNIP() string {
-	tsPath, err := exec.LookPath("tailscale")
-	if err != nil {
-		tsPath = "/usr/bin/tailscale"
-	}
-	if out, err := exec.Command(tsPath, "ip", "-4").Output(); err == nil {
-		ip := strings.TrimSpace(string(out))
-		if i := strings.IndexByte(ip, '\n'); i > -1 {
-			ip = ip[:i]
-		}
-		if ip != "" {
-			return ip
-		}
-	}
-	return ""
 }

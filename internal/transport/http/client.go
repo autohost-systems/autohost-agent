@@ -66,6 +66,11 @@ func (c *Client) ReportVersion(ctx context.Context, version string) error {
 	return c.post(ctx, EndpointVersionReport, map[string]string{"version": version})
 }
 
+// ReportVPNAddress tells the API the node's VPN address; an empty one clears it.
+func (c *Client) ReportVPNAddress(ctx context.Context, ip string) error {
+	return c.post(ctx, EndpointVPNStatus, map[string]string{"ip_vpn": ip})
+}
+
 // RenewedCertificate is the API response to a client certificate renewal.
 type RenewedCertificate struct {
 	ClientCertPEM string `json:"client_cert"`
